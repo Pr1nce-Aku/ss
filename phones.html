@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин телефонов</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 40px 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #00e6ff;
+      text-shadow: 0 0 20px rgba(0,230,255,0.4);
+    }
+
+    header p {
+      color: #ddd;
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+
+    .phone-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .phone-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      width: 290px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: 0.3s ease;
+      animation: slideUp 0.8s ease;
+    }
+
+    .phone-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,230,255,0.4);
+    }
+
+    .phone-card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      height: 180px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .phone-card h2 {
+      color: #00e6ff;
+      font-size: 1.3em;
+      margin: 10px 0;
+    }
+
+    .phone-card ul {
+      text-align: left;
+      list-style: none;
+      padding: 0;
+      color: #ccc;
+      font-size: 0.95em;
+      margin-bottom: 10px;
+    }
+
+    .phone-card p {
+      font-size: 0.95em;
+      color: #bbb;
+      margin-bottom: 15px;
+    }
+
+    .order-btn {
+      padding: 10px 20px;
+      background: #00e6ff;
+      color: #000;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .order-btn:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #1c1f24;
+      padding: 25px;
+      border-radius: 15px;
+      width: 320px;
+      text-align: left;
+      position: relative;
+      animation: popIn 0.4s ease;
+    }
+
+    .modal-content h2 {
+      text-align: center;
+      color: #00e6ff;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .close:hover {
+      color: #00e6ff;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button[type="submit"] {
+      background: #00e6ff;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+
+    button[type="submit"]:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes popIn {
+      from {transform: scale(0.9); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Магазин Смартфонов</h1>
+    <p>Выбери свой идеальный телефон — технологии нового поколения.</p>
+  </header>
+
+  <section class="phone-list">
+    <div class="phone-card">
+      <img src="15pro.avif" alt="Фото Apple iPhone"> 
+      <h2>Apple iPhone 15 Pro</h2>
+      <ul>
+        <li>Процессор: A17 Pro</li>
+        <li>Экран: 6.1" OLED 120 Гц</li>
+        <li>Камера: 48 МП</li>
+        <li>Батарея: 3274 мАч</li>
+        <li>Цена: $1099</li>
+      </ul>
+      <p>Флагман Apple с лучшей производительностью и стильным дизайном.</p>
+      <button class="order-btn" onclick="openForm('Apple iPhone 15 Pro')">Заказать</button>
+    </div>
+
+    <div class="phone-card">
+      <img src="s24.webp" alt="Фото Samsung"> 
+      <h2>Samsung Galaxy S24 Ultra</h2>
+      <ul>
+        <li>Процессор: Snapdragon 8 Gen 3</li>
+        <li>Экран: 6.8" AMOLED 120 Гц</li>
+        <li>Камера: 200 МП</li>
+        <li>Батарея: 5000 мАч</li>
+        <li>Цена: $1199</li>
+      </ul>
+      <p>Идеальный баланс мощности, камеры и искусственного интеллекта.</p>
+      <button class="order-btn" onclick="openForm('Samsung Galaxy S24 Ultra')">Заказать</button>
+    </div>
+
+    <div class="phone-card">
+      <img src="Redmi-14-Pro-5G-Verde-coral.png" alt="Фото Xiaomi"> 
+      <h2>Xiaomi 14 Pro</h2>
+      <ul>
+        <li>Процессор: Snapdragon 8 Gen 3</li>
+        <li>Экран: 6.7" AMOLED 120 Гц</li>
+        <li>Камера: Leica 50 МП</li>
+        <li>Батарея: 4800 мАч</li>
+        <li>Цена: $899</li>
+      </ul>
+      <p>Смартфон с профессиональной камерой Leica и быстрой зарядкой.</p>
+      <button class="order-btn" onclick="openForm('Xiaomi 14 Pro')">Заказать</button>
+    </div>
+  </section>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeForm()">&times;</span>
+      <h2>Оформление заказа</h2>
+      <form id="orderForm">
+        <label>Выбранный телефон:</label>
+        <input type="text" id="phoneName" readonly>
+
+        <label>Имя:</label>
+        <input type="text" placeholder="Введите имя" required>
+
+        <label>Номер телефона:</label>
+        <input type="tel" placeholder="+996 ..." required>
+
+        <label>Адрес доставки:</label>
+        <textarea placeholder="Введите адрес" required></textarea>
+
+        <label>Цвет:</label>
+        <select required>
+          <option value="">Выберите цвет</option>
+          <option>Черный</option>
+          <option>Белый</option>
+          <option>Серый</option>
+          <option>Синий</option>
+        </select>
+
+        <button type="submit">Подтвердить заказ</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Султангазиев Бекзат 302-3 ПКС | Мини-магазин смартфонов</p>
+  </footer>
+
+  <script>
+    function openForm(phoneName) {
+      document.getElementById("orderModal").style.display = "flex";
+      document.getElementById("phoneName").value = phoneName;
+    }
+
+    function closeForm() {
+      document.getElementById("orderModal").style.display = "none";
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Спасибо за заказ! Мы свяжемся с вами в ближайшее время 📱");
+      closeForm();
+    });
+  </script>
+</body>
+</html>

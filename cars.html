@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проект 1 — Cars</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    p.desc {
+      font-size: 1.1rem;
+      text-align: center;
+      max-width: 600px;
+      opacity: 0.85;
+      margin-bottom: 30px;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      border: none;
+      padding: 12px 30px;
+      font-size: 1rem;
+      color: #fff;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-bottom: 40px;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(59,130,246,0.6);
+    }
+
+    .cars {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .car {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      overflow: hidden;
+      width: 270px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .car:hover {
+      transform: translateY(-5px);
+    }
+
+    .car img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .car-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .car h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .info-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .info-btn:hover {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      transform: scale(1.05);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 10;
+    }
+
+    .modal.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: rgba(17,24,39,0.95);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      color: #fff;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .close-btn {
+      background: #ef4444;
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #dc2626;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Проект 1 — Cars</h1>
+  <p class="desc">
+    Этот проект посвящён самым известным автомобильным маркам мира.  
+    Здесь вы найдёте фото, описание и интересные факты о легендарных машинах.
+  </p>
+  <button class="next-btn" id="showCarsBtn">Показать автомобили</button>
+
+  <div class="cars" id="carsList">
+    <div class="car">
+      <img src="bmwm4.jpg" alt="BMW">
+      <div class="car-content">
+        <h3>BMW</h3>
+        <button class="info-btn" onclick="showInfo('bmw')">Подробнее</button>
+      </div>
+    </div>
+
+    <div class="car">
+      <img src="mercedes.jpg" alt="Mercedes-Benz">
+      <div class="car-content">
+        <h3>Mercedes-Benz</h3>
+        <button class="info-btn" onclick="showInfo('mercedes')">Подробнее</button>
+      </div>
+    </div>
+
+    <div class="car">
+      <img src="toyote.avif" alt="Toyota">
+      <div class="car-content">
+        <h3>Toyota</h3>
+        <button class="info-btn" onclick="showInfo('toyota')">Подробнее</button>
+      </div>
+    </div>
+
+    <div class="car">
+      <img src="ferrari-sp-8.jpg" alt="Ferrari">
+      <div class="car-content">
+        <h3>Ferrari</h3>
+        <button class="info-btn" onclick="showInfo('ferrari')">Подробнее</button>
+      </div>
+    </div>
+
+    <div class="car">
+      <img src="wp4941884.jpg" alt="Rolls-Royce">
+      <div class="car-content">
+        <h3>Rolls-Royce</h3>
+        <button class="info-btn" onclick="showInfo('rolls')">Подробнее</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent">
+      <h2>Информация</h2>
+      <p>...</p>
+      <button class="close-btn" id="closeBtn">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('showCarsBtn');
+    const cars = document.getElementById('carsList');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+    const closeBtn = document.getElementById('closeBtn');
+
+    btn.addEventListener('click', () => {
+      cars.style.display = 'flex';
+      btn.style.display = 'none';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+
+    function showInfo(brand) {
+      let info = '';
+      switch(brand) {
+        case 'bmw':
+          info = 'BMW — немецкий производитель автомобилей, основанный в 1916 году. Известен своими спортивными и технологичными моделями.';
+          break;
+        case 'mercedes':
+          info = 'Mercedes-Benz — символ роскоши и инноваций. Компания была основана в 1926 году и производит автомобили премиум-класса.';
+          break;
+        case 'toyota':
+          info = 'Toyota — крупнейший автопроизводитель в мире. Известна своей надёжностью и гибридными технологиями.';
+          break;
+        case 'ferrari':
+          info = 'Ferrari — итальянская марка спортивных автомобилей, известная скоростью, дизайном и участием в Формуле-1.';
+          break;
+        case 'rolls':
+          info = 'Rolls-Royce — британский бренд, воплощающий роскошь и совершенство. Каждый автомобиль собирается вручную.';
+          break;
+      }
+      modalContent.querySelector('p').innerText = info;
+      modal.classList.add('show');
+    }
+  </script>
+</body>
+</html>

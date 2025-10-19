@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мир Программирования</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 40px 10px;
+      background: rgba(0,0,0,0.4);
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    header p {
+      font-size: 1.1em;
+      color: #cfd9df;
+    }
+    section {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #00bcd4;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+    .lang {
+      background: rgba(255,255,255,0.08);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .lang h3 {
+      color: #ffd369;
+      margin-bottom: 10px;
+    }
+    .lang p {
+      color: #ddd;
+    }
+    a.learn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #00bcd4;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    a.learn:hover {
+      background: #0192a7;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background: #00bcd4;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background: rgba(255,255,255,0.05);
+    }
+    ul {
+      margin-top: 15px;
+      line-height: 1.8em;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0,0,0,0.3);
+      color: #bbb;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💻 Мир Программирования</h1>
+    <p>Изучай современные языки и создавай будущее уже сегодня!</p>
+  </header>
+
+  <section>
+    <h2>Основные языки программирования</h2>
+
+    <div class="lang">
+      <h3>🌐 JavaScript</h3>
+      <p>JavaScript — язык, который делает сайты интерактивными. Используется для веб-разработки, игр, приложений и даже серверов.</p>
+      <a class="learn" href="https://metanit.com/web/javascript/" target="_blank">📘 Уроки JavaScript</a>
+    </div>
+
+    <div class="lang">
+      <h3>🐍 Python</h3>
+      <p>Python — язык для анализа данных, искусственного интеллекта и автоматизации. Прост в изучении и популярен в мире IT.</p>
+      <a class="learn" href="https://metanit.com/python/tutorial/" target="_blank">📘 Уроки Python</a>
+    </div>
+
+    <div class="lang">
+      <h3>☕ Java</h3>
+      <p>Java — надёжный язык для корпоративных приложений, Android и финансовых систем. Работает на миллионах устройств.</p>
+      <a class="learn" href="https://metanit.com/java/tutorial/" target="_blank">📘 Уроки Java</a>
+    </div>
+
+    <div class="lang">
+      <h3>⚙ C++</h3>
+      <p>C++ — мощный язык для создания игр, системных программ и высокопроизводительных приложений.</p>
+      <a class="learn" href="https://metanit.com/cpp/tutorial/1.1.php" target="_blank">📘 Уроки C++</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>📊 Сравнительная таблица языков</h2>
+    <table>
+      <tr>
+        <th>Язык</th>
+        <th>Средняя зарплата</th>
+        <th>Основные сферы</th>
+        <th>Популярность</th>
+      </tr>
+      <tr>
+        <td>JavaScript</td>
+        <td>$70,000 / год</td>
+        <td>Frontend, Backend, Web Apps</td>
+        <td>⭐⭐⭐⭐⭐</td>
+      </tr>
+      <tr>
+        <td>Python</td>
+        <td>$80,000 / год</td>
+        <td>Data Science, AI, Backend</td>
+        <td>⭐⭐⭐⭐⭐</td>
+      </tr>
+      <tr>
+        <td>Java</td>
+        <td>$75,000 / год</td>
+        <td>Android, Enterprise</td>
+        <td>⭐⭐⭐⭐</td>
+      </tr>
+      <tr>
+        <td>C++</td>
+        <td>$85,000 / год</td>
+        <td>GameDev, Embedded Systems</td>
+        <td>⭐⭐⭐</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>🧠 Где применяются языки программирования</h2>
+    <ul>
+      <li><b>Web-разработка:</b> HTML, CSS, JavaScript, PHP</li>
+      <li><b>Мобильные приложения:</b> Java, Kotlin, Swift</li>
+      <li><b>Искусственный интеллект:</b> Python, R</li>
+      <li><b>Игры и графика:</b> C++, C#, Unity, Unreal Engine</li>
+      <li><b>Базы данных:</b> SQL, Python, Go</li>
+      <li><b>Кибербезопасность:</b> Python, C, Bash</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>💼 Вакансии программистов</h2>
+    <p>Работа для программистов доступна в самых разных сферах:</p>
+    <ul>
+      <li>Frontend / Backend разработчик</li>
+      <li>Full Stack инженер</li>
+      <li>Разработчик игр</li>
+      <li>Инженер по данным</li>
+      <li>DevOps специалист</li>
+      <li>Разработчик мобильных приложений</li>
+    </ul>
+  </section>
+
+  <footer>
+    © 2025 Мир Программирования | Создано Азатом
+  </footer>
+
+</body>
+</html>

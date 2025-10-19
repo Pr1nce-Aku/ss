@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Султангазиев Бекзат 302-3 ПКС</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      text-align: center;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px rgba(255,255,255,0.2);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      color: #fff;
+      border: none;
+      padding: 14px 40px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(59,130,246,0.5);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(59,130,246,0.8);
+    }
+
+    .projects {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.5s ease;
+    }
+
+    .projects.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 15px 30px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .project:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(255,255,255,0.1);
+    }
+
+    .project a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      display: block;
+      width: 100%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Султангазиев Бекзат<br>302-3 ПКС</h1>
+
+  <button class="btn" id="showBtn">Мои проекты</button>
+
+  <div class="projects" id="projectsList">
+    <div class="project"><a href="cars.html"> Проект 1 — Cars</a></div>
+    <div class="project"><a href="anime.html"> Проект 2 — Anime</a></div>
+    <div class="project"><a href="phones.html"> Проект 3 — Phones</a></div>
+    <div class="project"><a href="programming.html"> Проект 4 — Языки программирования</a></div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('showBtn');
+    const list = document.getElementById('projectsList');
+    let shown = false;
+
+    btn.addEventListener('click', () => {
+      shown = !shown;
+      if (shown) {
+        list.classList.add('show');
+        btn.innerText = 'Скрыть проекты';
+      } else {
+        list.classList.remove('show');
+        btn.innerText = 'Мои проекты';
+      }
+    });
+  </script>
+</body>
+</html>
